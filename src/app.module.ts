@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ContentModerationModule } from './content-moderation-nestjs';
 
 @Module({
-  imports: [],
+  imports: [ContentModerationModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [],
 })
 export class AppModule {}

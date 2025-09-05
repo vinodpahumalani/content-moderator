@@ -112,7 +112,6 @@ When evaluating whether a test you've implemented is good or not, use this check
 
 ```
 import fc from 'fast-check';
-import { describe, expect, test } from 'vitest';
 import { getCharacterCount } from './string';
 
 describe('properties', () => {

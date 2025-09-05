@@ -1,15 +1,20 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { AppService } from './app.service';
+import { AnalyzeContentDto } from './content-moderation/dto';
+import { ContentModerationService } from './content-moderation-nestjs';
+import { ModerationResult } from './types';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly contentModerationService: ContentModerationService,
+  ) {}
 
   @Post('content/analyze')
   @HttpCode(HttpStatus.OK)
-  analyzeContent(@Body() content: any): string {
-    // Implement content moderation logic here
-    const moderatedContent = this.appService.moderateContent(content);
-    return moderatedContent;
+  async analyzeContent(
+    @Body() content: AnalyzeContentDto,
+  ): Promise<ModerationResult> {
+    // Use the framework-agnostic moderation engine via NestJS service
+    return this.contentModerationService.analyzeContent(content.text);
   }
 }

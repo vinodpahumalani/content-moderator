@@ -1,0 +1,8 @@
+
+# Analyze content for moderation flags test 1
+POST http://localhost:3000/content/analyze HTTP/1.1
+content-type: application/json
+
+{
+    "text": "This is a test message with some bad words like good damn and s**t"
+}
